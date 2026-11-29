@@ -4,7 +4,7 @@
 
 Developed by [Any Communication](https://any-communication.com/), an independent digital agency in France.
 
-[Releases](https://github.com/AnyCommunication/thunderbird-attachment-batch-extract/releases) · [Report a bug or suggest a feature](https://github.com/AnyCommunication/thunderbird-attachment-batch-extract/issues) · [Any Communication](https://any-communication.com/)
+**[Install from Thunderbird Add-ons](https://addons.thunderbird.net/en-US/thunderbird/addon/attachment-batch-extract/)** · [Releases](https://github.com/AnyCommunication/thunderbird-attachment-batch-extract/releases) · [Report a bug or suggest a feature](https://github.com/AnyCommunication/thunderbird-attachment-batch-extract/issues) · [Any Communication](https://any-communication.com/)
 
 - Version: 0.1.8
 - Minimum Thunderbird version declared: 115.0
@@ -20,7 +20,17 @@ Developed by [Any Communication](https://any-communication.com/), an independent
 
 ## Installation and usage
 
-Download the XPI from the project’s GitHub Releases (once published), or build it using the instructions below. In Thunderbird, open Add-ons and Themes and use the option to install an add-on from a file. Select messages, right-click and choose the desired attachment extraction action.
+### Recommended: Thunderbird Add-ons
+
+Install [Attachment Batch Extract from the official Thunderbird Add-ons catalog](https://addons.thunderbird.net/en-US/thunderbird/addon/attachment-batch-extract/). This is the recommended distribution channel for automatic updates.
+
+### Alternative: GitHub Releases
+
+Download the XPI from [GitHub Releases](https://github.com/AnyCommunication/thunderbird-attachment-batch-extract/releases), or build it using the instructions below. In Thunderbird, open Add-ons and Themes and select Install Add-on From File.
+
+### Usage
+
+Select messages, right-click and choose the desired attachment extraction action.
 
 ## Privacy and permissions
 
@@ -39,6 +49,8 @@ Large ZIP exports may require substantial memory. For very large batches, consid
 ## En français
 
 Attachment Batch Extract est une extension Thunderbird permettant de télécharger en lot les pièces jointes de plusieurs e-mails sélectionnés, sous forme de fichiers individuels ou d'une archive ZIP. Le traitement est local. L'extension permet également de choisir un sous-dossier de destination et de préfixer les noms de fichiers avec la date du message.
+
+**[Installer gratuitement l’extension depuis Thunderbird Add-ons](https://addons.thunderbird.net/en-US/thunderbird/addon/attachment-batch-extract/)**.
 
 ## Source & build (AMO/ATN)
 
