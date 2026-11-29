@@ -1,0 +1,107 @@
+{
+  "extName": {
+    "message": "Attachment Batch Extract"
+  },
+  "extDescription": {
+    "message": "Extract attachments from selected messages, as separate files or as a ZIP."
+  },
+  "menu_extract_files": {
+    "message": "Extract attachments, separate files"
+  },
+  "menu_extract_zip": {
+    "message": "Extract attachments, ZIP file"
+  },
+  "options_page_title": {
+    "message": "Options – Destination folder"
+  },
+  "options_aria_help": {
+    "message": "Help, destination folder"
+  },
+  "options_title": {
+    "message": "Destination folder"
+  },
+  "options_intro": {
+    "message": "The path below is a relative subfolder. It will be created inside Thunderbird’s configured download folder."
+  },
+  "options_examples_label": {
+    "message": "Examples:"
+  },
+  "options_abs_heading": {
+    "message": "Important: absolute paths are not supported"
+  },
+  "options_abs_text": {
+    "message": "Paths like"
+  },
+  "options_abs_desktop_word": {
+    "message": "Desktop"
+  },
+  "options_choose_heading": {
+    "message": "Choose where files are saved"
+  },
+  "options_choose_intro": {
+    "message": "To change the main extraction folder, update Thunderbird’s built in download folder:"
+  },
+  "options_step_1": {
+    "message": "Settings"
+  },
+  "options_step_2": {
+    "message": "General"
+  },
+  "options_step_3": {
+    "message": "Files & Attachments"
+  },
+  "options_step_4": {
+    "message": "Downloads"
+  },
+  "options_step_5": {
+    "message": "Save files to…, choose the desired folder"
+  },
+  "options_then": {
+    "message": "Then the add on will always save to"
+  },
+  "options_then_line_1": {
+    "message": "Thunderbird download folder"
+  },
+  "options_then_line_2": {
+    "message": "subfolder defined above"
+  },
+  "label_subdir": {
+    "message": "Subfolder"
+  },
+  "placeholder_subdir": {
+    "message": "TB_Attachments"
+  },
+  "options_prefix_heading": {
+    "message": "File naming"
+  },
+  "label_prefix": {
+    "message": "Prefix attachments with the email date"
+  },
+  "options_prefix_help": {
+    "message": "Example: 2026-01-31_1432_invoice.pdf — links each file to its email and avoids overwrites between different emails."
+  },
+  "btn_save": {
+    "message": "Save"
+  },
+  "status_saved": {
+    "message": "Saved"
+  },
+  "notif_start": {
+    "message": "Extracting… ($1 message(s))"
+  },
+  "notif_done": {
+    "message": "Done: $1 attachment(s) → $2"
+  },
+  "notif_done_partial": {
+    "message": "Done with errors: $1/$2 → $3 ($4 failed)"
+  },
+  "notif_none": {
+    "message": "No attachments found in the selected messages."
+  },
+  "notif_busy": {
+    "message": "An extraction is already running, please wait."
+  },
+  "notif_error": {
+    "message": "Extraction failed. See the console for details."
+  }
+}

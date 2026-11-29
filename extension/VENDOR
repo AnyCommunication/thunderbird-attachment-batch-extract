@@ -1,0 +1,14 @@
+This add-on includes the following third-party library:
+
+Name: JSZip
+Version: 3.10.1
+License: MIT (see https://github.com/Stuk/jszip/blob/v3.10.1/LICENSE.markdown)
+Distributed file: lib/jszip.min.js
+
+The file lib/jszip.min.js is the official pre-built minified distribution of
+JSZip, fetched from the npm registry at the exact version pinned in
+package.json / package-lock.json (jszip@3.10.1) and copied verbatim by the
+build script (npm run build). No re-minification or modification is performed.
+
+Expected SHA-256 of lib/jszip.min.js:
+acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e

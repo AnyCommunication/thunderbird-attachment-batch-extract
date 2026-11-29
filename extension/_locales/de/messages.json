@@ -1,0 +1,107 @@
+{
+  "extName": {
+    "message": "Attachment Batch Extract"
+  },
+  "extDescription": {
+    "message": "Anhänge aus ausgewählten Nachrichten als einzelne Dateien oder als ZIP extrahieren."
+  },
+  "menu_extract_files": {
+    "message": "Anhänge extrahieren, einzelne Dateien"
+  },
+  "menu_extract_zip": {
+    "message": "Anhänge extrahieren, ZIP Datei"
+  },
+  "options_page_title": {
+    "message": "Optionen, Zielordner"
+  },
+  "options_aria_help": {
+    "message": "Hilfe, Zielordner"
+  },
+  "options_title": {
+    "message": "Zielordner"
+  },
+  "options_intro": {
+    "message": "Der folgende Pfad ist ein relativer Unterordner. Er wird im in Thunderbird eingestellten Download Ordner erstellt."
+  },
+  "options_examples_label": {
+    "message": "Beispiele:"
+  },
+  "options_abs_heading": {
+    "message": "Wichtig: absolute Pfade werden nicht unterstützt"
+  },
+  "options_abs_text": {
+    "message": "Pfade wie"
+  },
+  "options_abs_desktop_word": {
+    "message": "Desktop"
+  },
+  "options_choose_heading": {
+    "message": "Speicherort für Dateien festlegen"
+  },
+  "options_choose_intro": {
+    "message": "Um den Hauptordner für die Extraktion zu ändern, ändere den Download Ordner in Thunderbird:"
+  },
+  "options_step_1": {
+    "message": "Einstellungen"
+  },
+  "options_step_2": {
+    "message": "Allgemein"
+  },
+  "options_step_3": {
+    "message": "Dateien & Anhänge"
+  },
+  "options_step_4": {
+    "message": "Downloads"
+  },
+  "options_step_5": {
+    "message": "Dateien speichern unter…, gewünschten Ordner auswählen"
+  },
+  "options_then": {
+    "message": "Anschließend speichert das Add on immer in"
+  },
+  "options_then_line_1": {
+    "message": "Thunderbird Download Ordner"
+  },
+  "options_then_line_2": {
+    "message": "oben definierten Unterordner"
+  },
+  "label_subdir": {
+    "message": "Unterordner"
+  },
+  "placeholder_subdir": {
+    "message": "TB_Attachments"
+  },
+  "options_prefix_heading": {
+    "message": "Dateibenennung"
+  },
+  "label_prefix": {
+    "message": "Anhängen das E-Mail-Datum voranstellen"
+  },
+  "options_prefix_help": {
+    "message": "Beispiel: 2026-01-31_1432_rechnung.pdf — verknüpft jede Datei mit ihrer E-Mail und verhindert Überschreibungen zwischen verschiedenen E-Mails."
+  },
+  "btn_save": {
+    "message": "Speichern"
+  },
+  "status_saved": {
+    "message": "Gespeichert"
+  },
+  "notif_start": {
+    "message": "Extrahieren… ($1 Nachricht(en))"
+  },
+  "notif_done": {
+    "message": "Fertig: $1 Anhang/Anhänge → $2"
+  },
+  "notif_done_partial": {
+    "message": "Mit Fehlern abgeschlossen: $1/$2 → $3 ($4 fehlgeschlagen)"
+  },
+  "notif_none": {
+    "message": "Keine Anhänge in den ausgewählten Nachrichten gefunden."
+  },
+  "notif_busy": {
+    "message": "Eine Extraktion läuft bereits, bitte warten."
+  },
+  "notif_error": {
+    "message": "Extraktion fehlgeschlagen. Details in der Konsole."
+  }
+}

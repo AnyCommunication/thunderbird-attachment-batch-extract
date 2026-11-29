@@ -1,0 +1,107 @@
+{
+  "extName": {
+    "message": "Attachment Batch Extract"
+  },
+  "extDescription": {
+    "message": "Estrae gli allegati dai messaggi selezionati, come file separati o come file zip."
+  },
+  "menu_extract_files": {
+    "message": "Estrai allegati, file separati"
+  },
+  "menu_extract_zip": {
+    "message": "Estrai allegati, file zip"
+  },
+  "options_page_title": {
+    "message": "Opzioni, cartella di destinazione"
+  },
+  "options_aria_help": {
+    "message": "Aiuto, cartella di destinazione"
+  },
+  "options_title": {
+    "message": "Cartella di destinazione"
+  },
+  "options_intro": {
+    "message": "Il percorso qui sotto è una sottocartella relativa. Verrà creata all’interno della cartella download configurata in Thunderbird."
+  },
+  "options_examples_label": {
+    "message": "Esempi:"
+  },
+  "options_abs_heading": {
+    "message": "Importante: i percorsi assoluti non sono supportati"
+  },
+  "options_abs_text": {
+    "message": "Percorsi come"
+  },
+  "options_abs_desktop_word": {
+    "message": "Desktop"
+  },
+  "options_choose_heading": {
+    "message": "Scegli dove salvare i file"
+  },
+  "options_choose_intro": {
+    "message": "Per cambiare la cartella principale di estrazione, modifica la cartella download di Thunderbird:"
+  },
+  "options_step_1": {
+    "message": "Impostazioni"
+  },
+  "options_step_2": {
+    "message": "Generale"
+  },
+  "options_step_3": {
+    "message": "File e allegati"
+  },
+  "options_step_4": {
+    "message": "Download"
+  },
+  "options_step_5": {
+    "message": "Salva i file in…, seleziona la cartella desiderata"
+  },
+  "options_then": {
+    "message": "Poi, il componente aggiuntivo salverà sempre in"
+  },
+  "options_then_line_1": {
+    "message": "cartella download di Thunderbird"
+  },
+  "options_then_line_2": {
+    "message": "sottocartella definita sopra"
+  },
+  "label_subdir": {
+    "message": "Sottocartella"
+  },
+  "placeholder_subdir": {
+    "message": "TB_Attachments"
+  },
+  "options_prefix_heading": {
+    "message": "Denominazione dei file"
+  },
+  "label_prefix": {
+    "message": "Anteporre la data dell'email agli allegati"
+  },
+  "options_prefix_help": {
+    "message": "Esempio: 2026-01-31_1432_fattura.pdf — collega ogni file alla sua email ed evita sovrascritture tra email diverse."
+  },
+  "btn_save": {
+    "message": "Salva"
+  },
+  "status_saved": {
+    "message": "Salvato"
+  },
+  "notif_start": {
+    "message": "Estrazione… ($1 messaggio/i)"
+  },
+  "notif_done": {
+    "message": "Fatto: $1 allegato/i → $2"
+  },
+  "notif_done_partial": {
+    "message": "Completato con errori: $1/$2 → $3 ($4 non riusciti)"
+  },
+  "notif_none": {
+    "message": "Nessun allegato trovato nei messaggi selezionati."
+  },
+  "notif_busy": {
+    "message": "Un'estrazione è già in corso, attendere."
+  },
+  "notif_error": {
+    "message": "Estrazione non riuscita. Vedi la console per i dettagli."
+  }
+}

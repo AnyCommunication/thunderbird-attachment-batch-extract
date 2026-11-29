@@ -1,0 +1,107 @@
+{
+  "extName": {
+    "message": "Attachment Batch Extract"
+  },
+  "extDescription": {
+    "message": "Extraire les pièces jointes des messages sélectionnés, en fichiers séparés ou en fichier zip."
+  },
+  "menu_extract_files": {
+    "message": "Extraire les pièces jointes, fichiers séparés"
+  },
+  "menu_extract_zip": {
+    "message": "Extraire les pièces jointes, fichier zip"
+  },
+  "options_page_title": {
+    "message": "Options, dossier de destination"
+  },
+  "options_aria_help": {
+    "message": "Aide, dossier de destination"
+  },
+  "options_title": {
+    "message": "Dossier de destination"
+  },
+  "options_intro": {
+    "message": "Le chemin ci dessous est un sous dossier relatif, il sera créé dans le dossier de téléchargement configuré dans Thunderbird."
+  },
+  "options_examples_label": {
+    "message": "Exemples,"
+  },
+  "options_abs_heading": {
+    "message": "Important, l’extension ne peut pas utiliser de chemins absolus"
+  },
+  "options_abs_text": {
+    "message": "Les chemins comme"
+  },
+  "options_abs_desktop_word": {
+    "message": "Bureau"
+  },
+  "options_choose_heading": {
+    "message": "Choisir où les fichiers sont enregistrés"
+  },
+  "options_choose_intro": {
+    "message": "Pour changer le dossier principal d’extraction, modifie le dossier de téléchargement natif de Thunderbird :"
+  },
+  "options_step_1": {
+    "message": "Paramètres"
+  },
+  "options_step_2": {
+    "message": "Général"
+  },
+  "options_step_3": {
+    "message": "Fichiers et pièces jointes"
+  },
+  "options_step_4": {
+    "message": "Téléchargements"
+  },
+  "options_step_5": {
+    "message": "Enregistrer les fichiers dans…, sélectionne le dossier souhaité"
+  },
+  "options_then": {
+    "message": "Ensuite, l’extension enregistrera toujours dans"
+  },
+  "options_then_line_1": {
+    "message": "Dossier de téléchargement Thunderbird"
+  },
+  "options_then_line_2": {
+    "message": "sous dossier défini ci dessus"
+  },
+  "label_subdir": {
+    "message": "Sous dossier"
+  },
+  "placeholder_subdir": {
+    "message": "TB_Attachments"
+  },
+  "options_prefix_heading": {
+    "message": "Nommage des fichiers"
+  },
+  "label_prefix": {
+    "message": "Préfixer les pièces jointes avec la date du mail"
+  },
+  "options_prefix_help": {
+    "message": "Exemple : 2026-01-31_1432_facture.pdf — relie chaque fichier à son mail et évite les écrasements entre mails différents."
+  },
+  "btn_save": {
+    "message": "Enregistrer"
+  },
+  "status_saved": {
+    "message": "Enregistré"
+  },
+  "notif_start": {
+    "message": "Extraction en cours… ($1 message(s))"
+  },
+  "notif_done": {
+    "message": "Terminé : $1 pièce(s) jointe(s) → $2"
+  },
+  "notif_done_partial": {
+    "message": "Terminé avec erreurs : $1/$2 → $3 ($4 échec(s))"
+  },
+  "notif_none": {
+    "message": "Aucune pièce jointe trouvée dans les messages sélectionnés."
+  },
+  "notif_busy": {
+    "message": "Une extraction est déjà en cours, patiente."
+  },
+  "notif_error": {
+    "message": "Échec de l'extraction. Voir la console pour les détails."
+  }
+}

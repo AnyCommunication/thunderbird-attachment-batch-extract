@@ -1,0 +1,328 @@
+const MENU_EXTRACT_FILES = "extract_files";
+const MENU_EXTRACT_ZIP = "extract_zip";
+
+// i18n with optional positional substitutions ($1, $2…). Falls back to a
+// hardcoded string (with manual substitution) if the locale key is missing.
+function t(key, fallback, subs) {
+  const s = browser.i18n.getMessage(key, subs);
+  if (s && s.trim()) return s;
+  let out = fallback;
+  if (Array.isArray(subs)) {
+    subs.forEach((v, i) => {
+      out = out.replace(new RegExp("\\$" + (i + 1), "g"), String(v));
+    });
+  }
+  return out;
+}
+
+async function getSettings() {
+  const { targetSubdir, prefixDate } = await browser.storage.local.get({
+    targetSubdir: "TB_Attachments",
+    prefixDate: true
+  });
+  return { targetSubdir, prefixDate };
+}
+
+// Windows reserved device names (case-insensitive, with or without extension).
+const RESERVED_NAMES = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
+const MAX_NAME_LENGTH = 150;
+
+// Nettoie un nom de fichier SANS le tronquer (caractères interdits, espaces,
+// noms réservés Windows). La troncature est faite séparément par clampName(),
+// pour pouvoir préfixer le nom avant de limiter la longueur totale.
+function sanitizeName(s) {
+  let name = (s || "file")
+    .replace(/[<>:"/\\|?*\x00-\x1F]/g, "_")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[ .]+$/g, ""); // Windows: pas de point ni d'espace en fin de nom
+
+  if (!name) name = "file";
+
+  const dot = name.lastIndexOf(".");
+  let base = dot > 0 ? name.slice(0, dot) : name;
+  const ext = dot > 0 ? name.slice(dot) : "";
+
+  if (RESERVED_NAMES.test(base)) base = "_" + base;
+  return base + ext;
+}
+
+// Tronque un nom à MAX_NAME_LENGTH en préservant l'extension.
+function clampName(name) {
+  if (name.length <= MAX_NAME_LENGTH) return name;
+  const dot = name.lastIndexOf(".");
+  const base = dot > 0 ? name.slice(0, dot) : name;
+  const ext = dot > 0 ? name.slice(dot) : "";
+  return base.slice(0, Math.max(1, MAX_NAME_LENGTH - ext.length)) + ext;
+}
+
+// Étiquette de date locale du mail : "2026-01-31_1432".
+function dateTag(d) {
+  if (!(d instanceof Date) || isNaN(d.getTime())) return null;
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`;
+}
+
+// Construit le nom final d'une pièce jointe.
+//  - nom de repli intelligent si la PJ n'a pas de nom (ex. message attaché .eml)
+//  - préfixe optionnel "AAAA-MM-JJ_HHMM_" issu de la date du mail
+//  - longueur totale limitée
+function buildName(rawName, contentType, msgDate, usePrefix) {
+  let raw = rawName;
+  if (!raw || !raw.trim()) {
+    if (contentType && /message\/rfc822/i.test(contentType)) raw = "message.eml";
+    else raw = "attachment";
+  }
+  let name = sanitizeName(raw);
+  if (usePrefix) {
+    const tag = dateTag(msgDate);
+    if (tag) name = `${tag}_${name}`;
+  }
+  return clampName(name);
+}
+
+// Renvoie un nom unique pour l'archive ZIP : "facture.pdf", "facture (1).pdf"…
+function uniqueZipName(used, name) {
+  if (!used.has(name)) {
+    used.add(name);
+    return name;
+  }
+  const dot = name.lastIndexOf(".");
+  const base = dot > 0 ? name.slice(0, dot) : name;
+  const ext = dot > 0 ? name.slice(dot) : "";
+  let i = 1;
+  let candidate;
+  do {
+    candidate = `${base} (${i++})${ext}`;
+  } while (used.has(candidate));
+  used.add(candidate);
+  return candidate;
+}
+
+// Liste toutes les pièces jointes des messages. Le listage de CHAQUE message est
+// isolé : un message illisible (ex. structure inattendue) est compté en erreur
+// et n'interrompt plus tout le lot. On conserve la date du message pour le préfixe.
+async function getAllAttachmentsForMessages(messages) {
+  const items = [];
+  let messageErrors = 0;
+  for (const msg of messages) {
+    try {
+      const atts = await browser.messages.listAttachments(msg.id);
+      for (const att of atts) {
+        items.push({ messageId: msg.id, msgDate: msg.date, attachment: att });
+      }
+    } catch (e) {
+      messageErrors++;
+      console.error("Échec du listage des pièces jointes du message:", msg.id, e);
+    }
+  }
+  return { items, messageErrors };
+}
+
+function normalizeSubdir(input) {
+  let s = (input || "TB_Attachments").trim();
+  s = s.replace(/\\/g, "/");      // Convertit \ en / pour Windows
+  s = s.replace(/^\/+/, "");      // Retire les / au début
+  s = s.replace(/\.\./g, "_");    // Empêche les remontées de dossier
+  s = s.replace(/\/{2,}/g, "/");  // Retire les doubles //
+  s = s.replace(/\/+$/, "");      // Retire le / final
+  return s || "TB_Attachments";
+}
+
+// Attend la fin d'UN téléchargement précis (filtré par downloadId) ET ferme la
+// course : si l'événement a déjà eu lieu avant l'attachement du listener,
+// downloads.search() le rattrape immédiatement.
+function waitForDownloadComplete(downloadId) {
+  return new Promise((resolve) => {
+    let settled = false;
+    function finish(state) {
+      if (settled) return;
+      settled = true;
+      browser.downloads.onChanged.removeListener(handler);
+      resolve(state);
+    }
+    function handler(delta) {
+      if (delta.id !== downloadId) return;
+      if (delta.state && (delta.state.current === "complete" || delta.state.current === "interrupted")) {
+        finish(delta.state.current);
+      }
+    }
+    browser.downloads.onChanged.addListener(handler);
+    browser.downloads.search({ id: downloadId }).then((results) => {
+      const item = results && results[0];
+      if (item && (item.state === "complete" || item.state === "interrupted")) {
+        finish(item.state);
+      }
+    }).catch(() => {});
+  });
+}
+
+async function downloadBlobToSubdir(subdir, filename, blob) {
+  const safeSubdir = normalizeSubdir(subdir);
+  const url = URL.createObjectURL(blob);
+  try {
+    const downloadId = await browser.downloads.download({
+      url,
+      filename: `${safeSubdir}/${filename}`,
+      conflictAction: "uniquify",
+      saveAs: false
+    });
+    const state = await waitForDownloadComplete(downloadId);
+    if (state === "interrupted") {
+      const [item] = await browser.downloads.search({ id: downloadId });
+      throw new Error("download_interrupted: " + (item?.error || "unknown"));
+    }
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+async function extractAsFiles(selectedMessages) {
+  const { targetSubdir, prefixDate } = await getSettings();
+  const subdir = normalizeSubdir(targetSubdir);
+  const { items, messageErrors } = await getAllAttachmentsForMessages(selectedMessages);
+
+  let ok = 0;
+  let failed = messageErrors;
+  for (const item of items) {
+    try {
+      const att = item.attachment;
+      const file = await browser.messages.getAttachmentFile(item.messageId, att.partName);
+      const name = buildName(att.name || file.name, att.contentType, item.msgDate, prefixDate);
+      const blob = file instanceof Blob ? file : new Blob([await file.arrayBuffer()]);
+      await downloadBlobToSubdir(subdir, name, blob);
+      ok++;
+    } catch (e) {
+      failed++;
+      console.error("Échec d'une pièce jointe (fichiers):", item, e);
+    }
+  }
+  return { total: items.length + messageErrors, ok, failed, subdir };
+}
+
+async function extractAsZip(selectedMessages) {
+  const { targetSubdir, prefixDate } = await getSettings();
+  const subdir = normalizeSubdir(targetSubdir);
+  const zip = new JSZip();
+  const { items, messageErrors } = await getAllAttachmentsForMessages(selectedMessages);
+
+  const used = new Set();
+  let ok = 0;
+  let failed = messageErrors;
+  for (const item of items) {
+    try {
+      const att = item.attachment;
+      const file = await browser.messages.getAttachmentFile(item.messageId, att.partName);
+      const name = uniqueZipName(
+        used,
+        buildName(att.name || file.name, att.contentType, item.msgDate, prefixDate)
+      );
+      const buf = await file.arrayBuffer();
+      zip.file(name, buf);
+      ok++;
+    } catch (e) {
+      failed++;
+      console.error("Échec d'une pièce jointe (zip):", item, e);
+    }
+  }
+
+  if (ok === 0) {
+    return { total: items.length + messageErrors, ok: 0, failed, subdir };
+  }
+
+  const zipBlob = await zip.generateAsync({ type: "blob" });
+  const zipName = `attachments_${new Date().toISOString().replace(/[:.]/g, "_")}.zip`;
+  await downloadBlobToSubdir(subdir, zipName, zipBlob);
+  return { total: items.length + messageErrors, ok, failed, subdir, zipName };
+}
+
+function notify(message) {
+  try {
+    browser.notifications.create({
+      type: "basic",
+      iconUrl: browser.runtime.getURL("icons/icon-64.png"),
+      title: t("extName", "Attachment Batch Extract"),
+      message
+    });
+  } catch (e) {
+    console.error("notify failed:", e);
+  }
+}
+
+async function ensureMenus() {
+  try {
+    // En dev (installation temporaire), onInstalled ne se déclenche pas toujours.
+    // removeAll évite les doublons lors des reloads.
+    await browser.menus.removeAll();
+
+    browser.menus.create({
+      id: MENU_EXTRACT_FILES,
+      title: t("menu_extract_files", "Extract attachments, separate files"),
+      contexts: ["message_list"]
+    });
+
+    browser.menus.create({
+      id: MENU_EXTRACT_ZIP,
+      title: t("menu_extract_zip", "Extract attachments, ZIP file"),
+      contexts: ["message_list"]
+    });
+  } catch (e) {
+    console.error("ensureMenus failed:", e);
+  }
+}
+
+// Crée les menus dans tous les cas : installation, démarrage, et chargement (dev/reload)
+browser.runtime.onInstalled.addListener(() => { ensureMenus(); });
+browser.runtime.onStartup.addListener(() => { ensureMenus(); });
+ensureMenus();
+
+// Parcourt toutes les pages d'une MessageList pour dépasser la limite de 100 messages/page.
+async function getAllSelectedMessages(messageList) {
+  let page = messageList;
+  const all = [...page.messages];
+  while (page.id) {
+    page = await browser.messages.continueList(page.id);
+    all.push(...page.messages);
+  }
+  return all;
+}
+
+// Verrou : empêche deux extractions simultanées (double-clic, etc.).
+let busy = false;
+
+browser.menus.onClicked.addListener(async (info) => {
+  if (info.menuItemId !== MENU_EXTRACT_FILES && info.menuItemId !== MENU_EXTRACT_ZIP) return;
+  if (!info.selectedMessages?.messages?.length) return;
+
+  if (busy) {
+    notify(t("notif_busy", "An extraction is already running, please wait."));
+    return;
+  }
+  busy = true;
+
+  try {
+    const selectedMessages = await getAllSelectedMessages(info.selectedMessages);
+    notify(t("notif_start", "Extracting… ($1 message(s))", [selectedMessages.length]));
+
+    const result = info.menuItemId === MENU_EXTRACT_ZIP
+      ? await extractAsZip(selectedMessages)
+      : await extractAsFiles(selectedMessages);
+
+    if (result.total === 0) {
+      notify(t("notif_none", "No attachments found in the selected messages."));
+    } else if (result.failed > 0) {
+      notify(t(
+        "notif_done_partial",
+        "Done with errors: $1/$2 → $3 ($4 failed)",
+        [result.ok, result.total, result.subdir, result.failed]
+      ));
+    } else {
+      notify(t("notif_done", "Done: $1 attachment(s) → $2", [result.ok, result.subdir]));
+    }
+  } catch (e) {
+    console.error(e);
+    notify(t("notif_error", "Extraction failed. See console for details."));
+  } finally {
+    busy = false;
+  }
+});

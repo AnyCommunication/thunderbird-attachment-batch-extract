@@ -1,0 +1,107 @@
+{
+  "extName": {
+    "message": "Attachment Batch Extract"
+  },
+  "extDescription": {
+    "message": "Extrae adjuntos de los mensajes seleccionados, como archivos separados o como un archivo zip."
+  },
+  "menu_extract_files": {
+    "message": "Extraer adjuntos, archivos separados"
+  },
+  "menu_extract_zip": {
+    "message": "Extraer adjuntos, archivo zip"
+  },
+  "options_page_title": {
+    "message": "Opciones, carpeta de destino"
+  },
+  "options_aria_help": {
+    "message": "Ayuda, carpeta de destino"
+  },
+  "options_title": {
+    "message": "Carpeta de destino"
+  },
+  "options_intro": {
+    "message": "La ruta de abajo es una subcarpeta relativa. Se creará dentro de la carpeta de descargas configurada en Thunderbird."
+  },
+  "options_examples_label": {
+    "message": "Ejemplos:"
+  },
+  "options_abs_heading": {
+    "message": "Importante: no se admiten rutas absolutas"
+  },
+  "options_abs_text": {
+    "message": "Rutas como"
+  },
+  "options_abs_desktop_word": {
+    "message": "Escritorio"
+  },
+  "options_choose_heading": {
+    "message": "Elegir dónde se guardan los archivos"
+  },
+  "options_choose_intro": {
+    "message": "Para cambiar la carpeta principal de extracción, modifica la carpeta de descargas de Thunderbird:"
+  },
+  "options_step_1": {
+    "message": "Ajustes"
+  },
+  "options_step_2": {
+    "message": "General"
+  },
+  "options_step_3": {
+    "message": "Archivos y adjuntos"
+  },
+  "options_step_4": {
+    "message": "Descargas"
+  },
+  "options_step_5": {
+    "message": "Guardar archivos en…, selecciona la carpeta deseada"
+  },
+  "options_then": {
+    "message": "Después, el complemento siempre guardará en"
+  },
+  "options_then_line_1": {
+    "message": "carpeta de descargas de Thunderbird"
+  },
+  "options_then_line_2": {
+    "message": "subcarpeta definida arriba"
+  },
+  "label_subdir": {
+    "message": "Subcarpeta"
+  },
+  "placeholder_subdir": {
+    "message": "TB_Attachments"
+  },
+  "options_prefix_heading": {
+    "message": "Nombrado de archivos"
+  },
+  "label_prefix": {
+    "message": "Prefijar los adjuntos con la fecha del correo"
+  },
+  "options_prefix_help": {
+    "message": "Ejemplo: 2026-01-31_1432_factura.pdf — vincula cada archivo a su correo y evita sobrescrituras entre correos distintos."
+  },
+  "btn_save": {
+    "message": "Guardar"
+  },
+  "status_saved": {
+    "message": "Guardado"
+  },
+  "notif_start": {
+    "message": "Extrayendo… ($1 mensaje(s))"
+  },
+  "notif_done": {
+    "message": "Hecho: $1 adjunto(s) → $2"
+  },
+  "notif_done_partial": {
+    "message": "Hecho con errores: $1/$2 → $3 ($4 con error)"
+  },
+  "notif_none": {
+    "message": "No se encontraron adjuntos en los mensajes seleccionados."
+  },
+  "notif_busy": {
+    "message": "Ya hay una extracción en curso, espera por favor."
+  },
+  "notif_error": {
+    "message": "La extracción falló. Consulta la consola para más detalles."
+  }
+}
