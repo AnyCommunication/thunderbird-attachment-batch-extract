@@ -6,7 +6,7 @@ Developed by [Any Communication](https://any-communication.com/), an independent
 
 **[Install from Thunderbird Add-ons](https://addons.thunderbird.net/en-US/thunderbird/addon/attachment-batch-extract/)** · [Releases](https://github.com/AnyCommunication/thunderbird-attachment-batch-extract/releases) · [Report a bug or suggest a feature](https://github.com/AnyCommunication/thunderbird-attachment-batch-extract/issues) · [Any Communication](https://any-communication.com/)
 
-- Version: 0.1.8
+- Version: 0.1.9
 - Minimum Thunderbird version declared: 115.0
 - License: MIT
 
@@ -15,7 +15,8 @@ Developed by [Any Communication](https://any-communication.com/), an independent
 - Extract attachments from multiple selected emails using the context menu.
 - Save individual files or export a ZIP archive.
 - Configure a relative destination subfolder within Thunderbird’s download folder.
-- Optionally prefix filenames with the email date.
+- Optionally prefix filenames with the email date, with a choice of time formats (`1432`, `14h32`, `14-32`).
+- Optionally skip images embedded in the email body, such as logos and signatures (Thunderbird 135 or later).
 - Available in English, French, German, Spanish and Italian.
 
 ## Installation and usage
@@ -39,7 +40,7 @@ Attachment Batch Extract processes selected email attachments locally in Thunder
 | Permission | Purpose |
 | --- | --- |
 | `menus` | Add extraction commands to the message context menu. |
-| `messagesRead` | Read attachments from selected messages. |
+| `messagesRead` | Read attachments from selected messages and, if embedded images are skipped, the message body to identify them. |
 | `downloads` | Save files and ZIP archives. |
 | `storage` | Store local preferences. |
 | `notifications` | Display extraction results and status. |
@@ -48,7 +49,7 @@ Large ZIP exports may require substantial memory. For very large batches, consid
 
 ## En français
 
-Attachment Batch Extract est une extension Thunderbird permettant de télécharger en lot les pièces jointes de plusieurs e-mails sélectionnés, sous forme de fichiers individuels ou d'une archive ZIP. Le traitement est local. L'extension permet également de choisir un sous-dossier de destination et de préfixer les noms de fichiers avec la date du message.
+Attachment Batch Extract est une extension Thunderbird permettant de télécharger en lot les pièces jointes de plusieurs e-mails sélectionnés, sous forme de fichiers individuels ou d'une archive ZIP. Le traitement est local. L'extension permet également de choisir un sous-dossier de destination et de préfixer les noms de fichiers avec la date du message et d'ignorer les images intégrées au corps du mail.
 
 **[Installer gratuitement l’extension depuis Thunderbird Add-ons](https://addons.thunderbird.net/en-US/thunderbird/addon/attachment-batch-extract/)**.
 
@@ -72,7 +73,7 @@ build script. Nothing is minified, transpiled or bundled by us.
 
 ```bash
 npm ci          # installs the pinned JSZip 3.10.1 from package-lock.json
-npm run build   # verifies JSZip, copies it, and writes dist/attachment_batch_extract-0.1.8.xpi
+npm run build   # verifies JSZip, copies it, and writes dist/attachment_batch_extract-0.1.9.xpi
 ```
 
 `npm run build` prints the SHA-256 of the copied `jszip.min.js`. It must be:
@@ -84,10 +85,16 @@ acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e
 If you do not yet have a `package-lock.json`, run `npm install` once (it
 generates the lock file), then commit it and use `npm ci` from then on.
 
+## Tests
+
+```bash
+npm test        # runs the background script against a simulated Thunderbird API
+```
+
 ## Re-create the source archive to upload
 
 ```bash
-npm run pack-source   # writes attachment_batch_extract-0.1.8-source.zip
+npm run pack-source   # writes attachment_batch_extract-0.1.9-source.zip
 ```
 
 This archives the source while excluding Git metadata, `node_modules/`, `dist/` and generated XPI/ZIP artifacts, i.e. the
@@ -96,8 +103,8 @@ attach as the "source code" on addons.thunderbird.net.
 
 ## What to upload on addons.thunderbird.net
 
-1. Add-on file: `dist/attachment_batch_extract-0.1.8.xpi`
-2. Source archive: `attachment_batch_extract-0.1.8-source.zip`
+1. Add-on file: `dist/attachment_batch_extract-0.1.9.xpi`
+2. Source archive: `attachment_batch_extract-0.1.9-source.zip`
 
 ## Project layout
 

@@ -80,6 +80,18 @@
   "options_prefix_help": {
     "message": "Example: 2026-01-31_1432_invoice.pdf — links each file to its email and avoids overwrites between different emails."
   },
+  "label_time_format": {
+    "message": "Date and time format"
+  },
+  "options_embedded_heading": {
+    "message": "Embedded images"
+  },
+  "label_skip_embedded": {
+    "message": "Skip images embedded in the email body"
+  },
+  "options_embedded_help": {
+    "message": "Leaves out logos, signatures and images displayed in the email text, and keeps attached files, including JPG and PNG. A photo pasted into the text is also left out. Requires Thunderbird 135 or later."
+  },
   "btn_save": {
     "message": "Save"
   },
@@ -94,6 +106,9 @@
   },
   "notif_done_partial": {
     "message": "Done with errors: $1/$2 → $3 ($4 failed)"
+  },
+  "notif_skipped": {
+    "message": "$1 embedded image(s) skipped"
   },
   "notif_none": {
     "message": "No attachments found in the selected messages."

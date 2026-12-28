@@ -80,6 +80,18 @@
   "options_prefix_help": {
     "message": "Esempio: 2026-01-31_1432_fattura.pdf — collega ogni file alla sua email ed evita sovrascritture tra email diverse."
   },
+  "label_time_format": {
+    "message": "Formato di data e ora"
+  },
+  "options_embedded_heading": {
+    "message": "Immagini incorporate"
+  },
+  "label_skip_embedded": {
+    "message": "Ignora le immagini incorporate nel corpo dell'email"
+  },
+  "options_embedded_help": {
+    "message": "Esclude loghi, firme e immagini mostrate nel testo dell'email e conserva i file allegati, compresi JPG e PNG. Anche una foto incollata nel testo viene esclusa. Richiede Thunderbird 135 o successivo."
+  },
   "btn_save": {
     "message": "Salva"
   },
@@ -94,6 +106,9 @@
   },
   "notif_done_partial": {
     "message": "Completato con errori: $1/$2 → $3 ($4 non riusciti)"
+  },
+  "notif_skipped": {
+    "message": "$1 immagine/i incorporata/e ignorata/e"
   },
   "notif_none": {
     "message": "Nessun allegato trovato nei messaggi selezionati."

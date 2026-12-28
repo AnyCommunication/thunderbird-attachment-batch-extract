@@ -80,6 +80,18 @@
   "options_prefix_help": {
     "message": "Exemple : 2026-01-31_1432_facture.pdf — relie chaque fichier à son mail et évite les écrasements entre mails différents."
   },
+  "label_time_format": {
+    "message": "Format de la date et de l'heure"
+  },
+  "options_embedded_heading": {
+    "message": "Images intégrées"
+  },
+  "label_skip_embedded": {
+    "message": "Ignorer les images intégrées au corps du mail"
+  },
+  "options_embedded_help": {
+    "message": "Écarte les logos, signatures et images affichés dans le texte du mail, et garde les fichiers joints, y compris JPG et PNG. Une photo collée dans le texte est aussi écartée. Nécessite Thunderbird 135 ou plus récent."
+  },
   "btn_save": {
     "message": "Enregistrer"
   },
@@ -94,6 +106,9 @@
   },
   "notif_done_partial": {
     "message": "Terminé avec erreurs : $1/$2 → $3 ($4 échec(s))"
+  },
+  "notif_skipped": {
+    "message": "$1 image(s) intégrée(s) ignorée(s)"
   },
   "notif_none": {
     "message": "Aucune pièce jointe trouvée dans les messages sélectionnés."
