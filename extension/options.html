@@ -55,6 +55,15 @@
       }
       .abe-field { margin: 1rem 0; }
       label.abe-strong { display: block; font-weight: 600; margin-bottom: .35rem; }
+      select {
+        padding: .45rem .7rem;
+        font-size: 1rem;
+        color: var(--abe-fg);
+        background: var(--abe-bg);
+        border: 1px solid var(--abe-border);
+        border-radius: 8px;
+      }
+      select:disabled { opacity: .5; }
       input[type="text"] {
         width: 100%;
         max-width: 420px;
@@ -65,7 +74,7 @@
         border: 1px solid var(--abe-border);
         border-radius: 8px;
       }
-      input[type="text"]:focus, button:focus-visible {
+      input[type="text"]:focus, select:focus-visible, button:focus-visible {
         outline: 2px solid var(--abe-accent);
         outline-offset: 1px;
       }
@@ -142,6 +151,24 @@
         <span class="abe-check-text">
           <label for="prefixDate" data-i18n="label_prefix"></label>
           <small data-i18n="options_prefix_help"></small>
+        </span>
+      </div>
+
+      <div class="abe-field">
+        <label class="abe-strong" for="timeFormat" data-i18n="label_time_format"></label>
+        <select id="timeFormat">
+          <option value="HHmm">2026-01-31_1432</option>
+          <option value="HHhmm">2026-01-31_14h32</option>
+          <option value="HH-mm">2026-01-31_14-32</option>
+        </select>
+      </div>
+
+      <h3 data-i18n="options_embedded_heading"></h3>
+      <div class="abe-check">
+        <input id="skipEmbedded" type="checkbox" />
+        <span class="abe-check-text">
+          <label for="skipEmbedded" data-i18n="label_skip_embedded"></label>
+          <small data-i18n="options_embedded_help"></small>
         </span>
       </div>
 

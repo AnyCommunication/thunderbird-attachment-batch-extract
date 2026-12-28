@@ -80,6 +80,18 @@
   "options_prefix_help": {
     "message": "Beispiel: 2026-01-31_1432_rechnung.pdf — verknüpft jede Datei mit ihrer E-Mail und verhindert Überschreibungen zwischen verschiedenen E-Mails."
   },
+  "label_time_format": {
+    "message": "Datums- und Zeitformat"
+  },
+  "options_embedded_heading": {
+    "message": "Eingebettete Bilder"
+  },
+  "label_skip_embedded": {
+    "message": "In den E-Mail-Text eingebettete Bilder überspringen"
+  },
+  "options_embedded_help": {
+    "message": "Lässt Logos, Signaturen und im E-Mail-Text angezeigte Bilder weg und behält angehängte Dateien, auch JPG und PNG. In den Text eingefügte Fotos werden ebenfalls weggelassen. Erfordert Thunderbird 135 oder neuer."
+  },
   "btn_save": {
     "message": "Speichern"
   },
@@ -94,6 +106,9 @@
   },
   "notif_done_partial": {
     "message": "Mit Fehlern abgeschlossen: $1/$2 → $3 ($4 fehlgeschlagen)"
+  },
+  "notif_skipped": {
+    "message": "$1 eingebettete(s) Bild(er) übersprungen"
   },
   "notif_none": {
     "message": "Keine Anhänge in den ausgewählten Nachrichten gefunden."

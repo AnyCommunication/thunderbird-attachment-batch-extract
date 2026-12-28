@@ -26,24 +26,37 @@ function localizePage() {
   if (t) document.title = t;
 }
 
+// Le format de l'heure n'a d'effet que si le préfixe est activé.
+function syncTimeFormat() {
+  document.getElementById("timeFormat").disabled = !document.getElementById("prefixDate").checked;
+}
+
 async function load() {
-  const { targetSubdir, prefixDate } = await browser.storage.local.get({
+  const { targetSubdir, prefixDate, timeFormat, skipEmbedded } = await browser.storage.local.get({
     targetSubdir: "TB_Attachments",
-    prefixDate: true
+    prefixDate: true,
+    timeFormat: "HHmm",
+    skipEmbedded: false
   });
   document.getElementById("subdir").value = targetSubdir;
   document.getElementById("prefixDate").checked = !!prefixDate;
+  document.getElementById("timeFormat").value = timeFormat;
+  document.getElementById("skipEmbedded").checked = !!skipEmbedded;
+  syncTimeFormat();
 }
 
 async function save() {
   const v = document.getElementById("subdir").value.trim() || "TB_Attachments";
   const prefixDate = document.getElementById("prefixDate").checked;
-  await browser.storage.local.set({ targetSubdir: v, prefixDate });
+  const timeFormat = document.getElementById("timeFormat").value;
+  const skipEmbedded = document.getElementById("skipEmbedded").checked;
+  await browser.storage.local.set({ targetSubdir: v, prefixDate, timeFormat, skipEmbedded });
   document.getElementById("status").textContent = browser.i18n.getMessage("status_saved") || "Saved";
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   localizePage();
   document.getElementById("save").addEventListener("click", save);
+  document.getElementById("prefixDate").addEventListener("change", syncTimeFormat);
   load();
 });

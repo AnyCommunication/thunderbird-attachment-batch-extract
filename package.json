@@ -1,12 +1,13 @@
 {
   "name": "attachment-batch-extract",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "private": true,
   "description": "Build tooling for the Thunderbird add-on \"Attachment Batch Extract\". The add-on bundles JSZip; this project pins the exact version via npm and copies the official pre-built file into the package at build time.",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
     "pack-source": "node scripts/pack-source.mjs"
   },
   "dependencies": {

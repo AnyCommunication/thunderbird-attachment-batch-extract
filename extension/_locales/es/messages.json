@@ -80,6 +80,18 @@
   "options_prefix_help": {
     "message": "Ejemplo: 2026-01-31_1432_factura.pdf — vincula cada archivo a su correo y evita sobrescrituras entre correos distintos."
   },
+  "label_time_format": {
+    "message": "Formato de fecha y hora"
+  },
+  "options_embedded_heading": {
+    "message": "Imágenes incrustadas"
+  },
+  "label_skip_embedded": {
+    "message": "Omitir las imágenes incrustadas en el cuerpo del correo"
+  },
+  "options_embedded_help": {
+    "message": "Descarta logotipos, firmas e imágenes mostradas en el texto del correo y conserva los archivos adjuntos, incluidos JPG y PNG. Una foto pegada en el texto también se descarta. Requiere Thunderbird 135 o posterior."
+  },
   "btn_save": {
     "message": "Guardar"
   },
@@ -94,6 +106,9 @@
   },
   "notif_done_partial": {
     "message": "Hecho con errores: $1/$2 → $3 ($4 con error)"
+  },
+  "notif_skipped": {
+    "message": "$1 imagen/imágenes incrustada(s) omitida(s)"
   },
   "notif_none": {
     "message": "No se encontraron adjuntos en los mensajes seleccionados."
